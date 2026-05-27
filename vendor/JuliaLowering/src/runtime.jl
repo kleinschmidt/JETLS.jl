@@ -450,5 +450,6 @@ end
 
 # Like `Base.methods()` but with world age support
 function methods_in_world(func, arg_sig, world)
-    Base._methods(func, arg_sig, -1, world)
+    out = Base._methods(func, arg_sig, -1, world)
+    (isnothing(out) ? [] : out)::Vector{Any}
 end
